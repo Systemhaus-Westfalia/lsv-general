@@ -83,7 +83,8 @@ public class ElectronicInvoice implements IDeclarationDocument {
 		Boolean iscorrectDocType = 
 				e_DocType.getE_DocType_ID()>0 ;
 		if (!iscorrectDocType) {
-			errorMsg = "El documento " + tableName + " " + documentNo + " no es Factura, Credito Fiscal, Nota de Credito u otro documento permitido. Aquí se interrumpe el proceso";
+			errorMsg = "El documento " + tableName + " " + documentNo + " no es Factura, Credito Fiscal, Nota de Credito u otro documento permitido. Aquí se interrumpe el proceso "
+					+ new java.util.Date();
 			System.out.println(errorMsg);
 			System.out.println("****************** ElectronicInvoice.processElectronicInvoice(): finished with errors");
 			return null;
@@ -132,15 +133,15 @@ public class ElectronicInvoice implements IDeclarationDocument {
         	originDocument.saveEx();
 			System.out.println("****************** ElectronicInvoice.processElectronicInvoice(): produced the following errors:");
 			System.out.println(errorMsg);
-			System.out.println("ElectronicInvoice.processElectronicInvoice(): finished");
+			System.out.println("ElectronicInvoice.processElectronicInvoice(): finished" + new java.util.Date());
     		return null;
     	}	
 
-		System.out.println("Start documentFactory.createJsonString() for invoice " + documentNo );
+		System.out.println("Start documentFactory.createJsonString() for invoice " + documentNo + "Fecha: " +  new java.util.Date() );
     	String eInvoiceAsJsonString = documentFactory.createJsonString();
-		System.out.println("End documentFactory.createJsonString() for invoice " + documentNo );
+		System.out.println("End documentFactory.createJsonString() for invoice "  + documentNo + "Fecha: " +  new java.util.Date() );
 		
-		System.out.println("Start documentFactory.generateSignature() for invoice " + documentNo );
+		System.out.println("Start documentFactory.generateSignature() for invoice " + documentNo + "Fecha: " +  new java.util.Date() );
 		//SignatureGenerationAPI signatureAPI = new SignatureGenerationAPI(client, invoice.getDocumentNo(), eInvoiceAsJsonString);
     	//String result = documentFactory.generateSignature(signatureAPI);
 
@@ -169,7 +170,7 @@ public class ElectronicInvoice implements IDeclarationDocument {
     	electronicInvoiceModel.set_ValueOfColumn("ei_Signature", documentFactory.getSignature());
 		System.out.println("Start electronicInvoiceModel " + documentNo + " Update ei values" );
     	electronicInvoiceModel.saveEx();
-    	System.out.println("Documento electrónico generado para: " + documentNo + ". Estado: " + electronicInvoiceModel.getei_ValidationStatus());
+    	System.out.println("Documento electrónico generado para: " + documentNo + ". Estado: " + electronicInvoiceModel.getei_ValidationStatus() +  "Fecha: " +  new java.util.Date());
 		System.out.println("ElectronicInvoice.processElectronicInvoice(): finished");
 		
 		return electronicInvoiceModel;

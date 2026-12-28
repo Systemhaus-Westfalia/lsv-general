@@ -134,10 +134,10 @@ public class AnulacionFactory extends EDocumentFactory {
 		jsonObjectEmisor.put(Anulacion.NOMBRE, client.getDescription());
 		jsonObjectEmisor.put(Anulacion.TIPOESTABLECIMIENTO, client_getE_PlantType(client).getValue());
 		jsonObjectEmisor.put(Anulacion.NOMESTABLECIMIENTO, client.getName());						// TODO: korrekte Daten einsetzen
-		//jsonObjectEmisor.put(Anulacion.CODESTABLEMH, "");								// TODO: korrekte Daten einsetzen
-		//jsonObjectEmisor.put(Anulacion.CODESTABLE, client.getE_PlantType().getValue());								// TODO: korrekte Daten einsetzen
-		//jsonObjectEmisor.put(Anulacion.CODPUNTOVENTAMH, "");							// TODO: korrekte Daten einsetzen
-		//jsonObjectEmisor.put(Anulacion.CODPUNTOVENTA, "");							// TODO: korrekte Daten einsetzen
+		jsonObjectEmisor.put(Anulacion.CODESTABLEMH, getCodEstable(invoice));								// TODO: korrekte Daten einsetzen
+		jsonObjectEmisor.put(Anulacion.CODESTABLE, getCodEstable(invoice));								// TODO: korrekte Daten einsetzen
+		jsonObjectEmisor.put(Anulacion.CODPUNTOVENTAMH, getCodPuntoVenta(invoice));							// TODO: korrekte Daten einsetzen
+		jsonObjectEmisor.put(Anulacion.CODPUNTOVENTA, getCodPuntoVenta(invoice));							// TODO: korrekte Daten einsetzen
 		jsonObjectEmisor.put(Anulacion.TELEFONO, client.get_ValueAsString("phone"));
 		jsonObjectEmisor.put(Anulacion.CORREO, client_getEmail(client));
 

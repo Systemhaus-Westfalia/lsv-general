@@ -17,6 +17,7 @@
 
 package org.shw.lsv.einvoice.process;
 
+import java.io.BufferedInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
@@ -268,14 +269,15 @@ public class ei_readJson extends ei_readJsonAbstract {
 
 	/** Strips UTF-8 BOM (EF BB BF) from the stream if present. */
 	private InputStream stripBom(InputStream in) throws Exception {
+		BufferedInputStream buffered = new BufferedInputStream(in);
 		byte[] bom = new byte[3];
-		in.mark(3);
-		int read = in.read(bom);
+		buffered.mark(3);
+		int read = buffered.read(bom);
 		if (read == 3 && bom[0] == (byte)0xEF && bom[1] == (byte)0xBB && bom[2] == (byte)0xBF) {
-			return in; // BOM consumed, rest of stream is clean
+			return buffered; // BOM consumed, rest of stream is clean
 		}
-		in.reset();
-		return in;
+		buffered.reset();
+		return buffered;
 	}
 
 	// ==================== Validation ====================
